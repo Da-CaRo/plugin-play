@@ -1,11 +1,16 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plugin Play - MultiGames</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <title>Plugin Play</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Metal+Mania&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/gh/Da-CaRo/site-configs@main/control.js" data-web="plugin-play"></script>
     <style>
         :root {
             --color-acento: #FF3B30;
@@ -13,11 +18,25 @@
             --color-tarjeta: #1F2937;
             --color-texto: #F3F4F6;
         }
-        body { background-color: var(--color-fondo); color: var(--color-texto); font-family: 'Space Mono', monospace; }
-        .font-plugin { font-family: 'Metal Mania', system-ui; }
-        .text-acento { color: var(--color-acento); }
-        .bg-tarjeta { background-color: var(--color-tarjeta); }
-        
+
+        body {
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            font-family: 'Space Mono', monospace;
+        }
+
+        .font-plugin {
+            font-family: 'Metal Mania', system-ui;
+        }
+
+        .text-acento {
+            color: var(--color-acento);
+        }
+
+        .bg-tarjeta {
+            background-color: var(--color-tarjeta);
+        }
+
         input[type="number"] {
             background: rgba(31, 41, 55, 0.5);
             border: 1px solid #374151;
@@ -27,82 +46,87 @@
             width: 70px;
             padding: 6px 2px;
         }
-        input[type="number"]:focus { border-color: var(--color-acento); outline: none; }
-        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-        
-        /* Contenedor con scroll para las 7 columnas */
-        .table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-        table { min-width: 800px; } /* Asegura que no se aplaste en móviles */
+
+        input[type="number"]:focus {
+            border-color: var(--color-acento);
+            outline: none;
+        }
+
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Contenedor con scroll horizontal */
+        .table-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Fijar primera columna al hacer scroll en pantallas pequeñas */
+        .sticky-col {
+            position: sticky;
+            left: 0;
+            z-index: 10;
+        }
     </style>
 </head>
+
 <body class="min-h-screen">
 
     <header class="bg-gray-900 shadow-md p-4 border-b border-gray-800 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <h1 class="text-2xl font-extrabold text-acento font-plugin">Plugin Play</h1>
+            <div class="flex items-center space-x-2">
+                <img src="img/favicon.png" alt="Icono Plugin Play" class="h-8 w-8">
+                <h1 class="text-3xl font-extrabold text-acento font-plugin">
+                    Plugin Play
+                </h1>
+            </div>
             <nav class="flex space-x-2">
-                <button onclick="showSection('modo-puntos')" class="py-2 px-3 bg-gray-800 hover:bg-gray-700 rounded-lg text-[10px] font-bold border border-gray-600 uppercase">🛖 Faraway</button>
-                <button onclick="showSection('modo-cluedo')" class="py-2 px-3 bg-gray-800 hover:bg-gray-700 rounded-lg text-[10px] font-bold border border-gray-600 uppercase">🕵️ Cluedo</button>
+                <button id="nav-modo-puntos" onclick="showSection('modo-puntos')"
+                    class="nav-btn py-2 px-3 bg-gray-800 hover:bg-gray-700 rounded-lg text-[10px] font-bold border border-gray-600 uppercase transition">📊
+                    Faraway</button>
+                <button id="nav-modo-flip7" onclick="showSection('modo-flip7')"
+                    class="nav-btn py-2 px-3 bg-gray-800 hover:bg-gray-700 rounded-lg text-[10px] font-bold border border-gray-600 uppercase transition">🃏
+                    Flip 7</button>
+                <button id="nav-modo-cluedo" onclick="showSection('modo-cluedo')"
+                    class="nav-btn py-2 px-3 bg-gray-800 hover:bg-gray-700 rounded-lg text-[10px] font-bold border border-gray-600 uppercase transition">🕵️
+                    Cluedo</button>
             </nav>
         </div>
     </header>
 
     <main class="max-w-7xl mx-auto px-4 py-8">
-        
+
+        <!-- SECCIÓN FARAWAY -->
         <section id="modo-puntos" class="game-section">
-            <div class="flex justify-between items-center mb-6">
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
                 <h2 class="text-xl font-bold italic border-l-4 border-acento pl-3 uppercase">Puntos Faraway</h2>
-                <button onclick="resetPuntos()" class="text-[10px] text-gray-500 hover:text-acento underline">RESET PUNTOS</button>
+                <div class="flex items-center space-x-3">
+                    <button onclick="addJugador('faraway')"
+                        class="text-xs bg-gray-800 hover:bg-gray-700 text-white font-bold py-1.5 px-3 rounded border border-gray-600 hover:border-acento transition">
+                        + Jugador
+                    </button>
+                    <button onclick="resetPuntos('faraway')"
+                        class="text-[10px] text-gray-500 hover:text-acento underline">RESET PUNTOS</button>
+                </div>
             </div>
 
             <div class="bg-tarjeta rounded-xl border border-gray-700 shadow-2xl overflow-hidden">
                 <div class="table-container">
-                    <table class="w-full text-center">
+                    <table id="table-faraway" class="w-full text-center border-collapse">
                         <thead>
-                            <tr class="bg-gray-800 text-[10px]">
-                                <th class="p-4 text-left text-gray-400 w-32">Concepto</th>
-                                <script>
-                                    for(let j=1; j<=7; j++) {
-                                        document.write(`<th class="p-2 border-l border-gray-700">
-                                            <input type="text" placeholder="Jug ${j}" class="bg-transparent text-center text-acento font-bold outline-none w-full placeholder-gray-600">
-                                        </th>`);
-                                    }
-                                </script>
+                            <tr id="header-faraway" class="bg-gray-800 text-[10px]">
+                                <th class="p-4 text-left text-gray-400 min-w-[130px] sticky-col bg-gray-800">Concepto
+                                </th>
                             </tr>
                         </thead>
-                        <tbody class="text-xs">
-                            <script>
-                                // 8 Filas de cartas
-                                for(let i=1; i<=8; i++) {
-                                    document.write(`<tr class="border-b border-gray-800">`);
-                                    document.write(`<td class="p-3 text-left pl-4 text-gray-500 font-bold bg-gray-900/20">Carta #${i}</td>`);
-                                    for(let j=1; j<=7; j++) {
-                                        document.write(`<td class="p-2 border-l border-gray-800">
-                                            <input type="number" oninput="calcular(${j})" class="val-j${j}" value="0">
-                                        </td>`);
-                                    }
-                                    document.write(`</tr>`);
-                                }
-                            </script>
-                            <tr class="bg-gray-800/40">
-                                <td class="p-4 text-left pl-4 text-white font-bold">SANTUARIOS</td>
-                                <script>
-                                    for(let j=1; j<=7; j++) {
-                                        document.write(`<td class="p-2 border-l border-gray-800">
-                                            <input type="number" oninput="calcular(${j})" class="val-j${j} text-yellow-500 font-bold" value="0">
-                                        </td>`);
-                                    }
-                                </script>
-                            </tr>
-                        </tbody>
+                        <tbody id="body-faraway" class="text-xs"></tbody>
                         <tfoot>
-                            <tr class="bg-black font-bold">
-                                <td class="p-5 text-right uppercase text-[10px] text-gray-500">Total</td>
-                                <script>
-                                    for(let j=1; j<=7; j++) {
-                                        document.write(`<td id="total-j${j}" class="p-5 text-center text-acento text-xl border-l border-gray-800">0</td>`);
-                                    }
-                                </script>
+                            <tr id="footer-faraway" class="bg-black font-bold">
+                                <td class="p-5 text-right uppercase text-[10px] text-gray-500 sticky-col bg-black">Total
+                                </td>
                             </tr>
                         </tfoot>
                     </table>
@@ -110,14 +134,59 @@
             </div>
         </section>
 
+        <!-- SECCIÓN FLIP 7 -->
+        <section id="modo-flip7" class="game-section hidden">
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+                <div>
+                    <h2 class="text-xl font-bold italic border-l-4 border-acento pl-3 uppercase">Puntos Flip 7</h2>
+                    <p class="text-[10px] text-gray-400 pl-4 mt-1">META: 200 PUNTOS</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <button onclick="addJugador('flip7')"
+                        class="text-xs bg-gray-800 hover:bg-gray-700 text-white font-bold py-1.5 px-3 rounded border border-gray-600 hover:border-acento transition">
+                        + Jugador
+                    </button>
+                    <button onclick="addRondaFlip7()"
+                        class="text-xs bg-gray-800 hover:bg-gray-700 text-white font-bold py-1.5 px-3 rounded border border-gray-600 hover:border-acento transition">
+                        + Ronda
+                    </button>
+                    <button onclick="resetPuntos('flip7')"
+                        class="text-[10px] text-gray-500 hover:text-acento underline ml-1">RESET PUNTOS</button>
+                </div>
+            </div>
+
+            <div class="bg-tarjeta rounded-xl border border-gray-700 shadow-2xl overflow-hidden">
+                <div class="table-container">
+                    <table id="table-flip7" class="w-full text-center border-collapse">
+                        <thead>
+                            <tr id="header-flip7" class="bg-gray-800 text-[10px]">
+                                <th class="p-4 text-left text-gray-400 min-w-[130px] sticky-col bg-gray-800">Ronda</th>
+                            </tr>
+                        </thead>
+                        <tbody id="body-flip7" class="text-xs"></tbody>
+                        <tfoot>
+                            <tr id="footer-flip7" class="bg-black font-bold">
+                                <td class="p-5 text-right uppercase text-[10px] text-gray-500 sticky-col bg-black">Total
+                                    (200)</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CLUEDO -->
         <section id="modo-cluedo" class="game-section hidden">
-            <h2 class="text-xl font-bold mb-6 italic border-l-4 border-acento pl-3 uppercase">Bloc de Notas Cluedo</h2>
-            
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold italic border-l-4 border-acento pl-3 uppercase">Bloc de Notas Cluedo</h2>
+                <button onclick="resetCluedo()" class="text-[10px] text-gray-500 hover:text-acento underline">RESET
+                    CLUEDO</button>
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="bg-tarjeta p-4 rounded-xl border border-gray-700">
                     <h3 class="text-acento font-bold mb-4 border-b border-gray-700 pb-2">👤 SOSPECHOSOS</h3>
-                    <div id="cluedo-sospechosos" class="space-y-2">
-                        </div>
+                    <div id="cluedo-sospechosos" class="space-y-2"></div>
                 </div>
 
                 <div class="bg-tarjeta p-4 rounded-xl border border-gray-700">
@@ -130,61 +199,335 @@
                     <div id="cluedo-lugares" class="space-y-2"></div>
                 </div>
             </div>
-            <p class="text-[10px] text-gray-500 mt-8 text-center uppercase tracking-widest">Toca los nombres para marcar tus descartes</p>
+            <p class="text-[10px] text-gray-500 mt-8 text-center uppercase tracking-widest">Toca los nombres para marcar
+                tus descartes</p>
         </section>
 
     </main>
 
     <script>
-        // Navegación
-        function showSection(id) {
-            document.querySelectorAll('.game-section').forEach(s => s.classList.add('hidden'));
-            document.getElementById(id).classList.remove('hidden');
-        }
+        const STORAGE_KEY = 'pluginPlay_multiGames_v1';
 
-        // Lógica Faraway
-        function calcular(j) {
-            let total = 0;
-            document.querySelectorAll(`.val-j${j}`).forEach(input => {
-                total += parseInt(input.value) || 0;
-            });
-            document.getElementById(`total-j${j}`).innerText = total;
-        }
+        const state = {
+            activeSection: 'modo-puntos',
+            faraway: { nextId: 1, count: 0 },
+            flip7: { nextId: 1, count: 0, rondas: 7 }
+        };
 
-        function resetPuntos() {
-            if(confirm("¿Borrar todos los puntos?")) {
-                document.querySelectorAll('input[type="number"]').forEach(i => i.value = 0);
-                for(let j=1; j<=7; j++) document.getElementById(`total-j${j}`).innerText = 0;
-            }
-        }
-
-        // Lógica Cluedo (Generar items y tachar)
         const cluedoData = {
             sospechosos: ["Amapola", "Celeste", "Prado", "Mora", "Blanco", "Rubio"],
             armas: ["Candelabro", "Puñal", "Tubería", "Pistola", "Cuerda", "Llave Inglesa"],
-            lugares: ["Cocina", "Comedor", "Biblioteca", "Gimnasio", "Salón", "Estudio", "Terraza"]
+            lugares: ["Cocina", "Comedor", "Salón", "Sala de Baile", "Pasillo", "Terraza", "Sala de Billar", "Biblioteca", "Estudio"]
         };
 
-        function initCluedo() {
+        // Calcula el número por defecto para el nuevo jugador:
+        // intenta primero el total actual + 1 y, si ya existe, busca el siguiente número libre
+        function getNextAvailablePlayerNumber(juego) {
+            const usedNumbers = new Set();
+
+            document.querySelectorAll(`#header-${juego} th[data-player-id] input[type="text"]`).forEach(input => {
+                const label = (input.value.trim() || input.placeholder.trim());
+                const match = label.match(/^(?:Jug|Jugador)\s*(\d+)$/i);
+                if (match) {
+                    usedNumbers.add(parseInt(match[1], 10));
+                }
+            });
+
+            const candidate = state[juego].count + 1;
+            if (!usedNumbers.has(candidate)) {
+                return candidate;
+            }
+
+            let num = 1;
+            while (usedNumbers.has(num)) {
+                num++;
+            }
+            return num;
+        }
+
+        // Guardar todo el estado actual en localStorage
+        function saveState() {
+            const data = {
+                activeSection: state.activeSection,
+                faraway: extractTableData('faraway'),
+                flip7: extractTableData('flip7'),
+                cluedo: extractCluedoData()
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function extractTableData(juego) {
+            const players = [];
+            document.querySelectorAll(`#header-${juego} th[data-player-id]`).forEach(th => {
+                const id = parseInt(th.dataset.playerId, 10);
+                const nameInput = th.querySelector('input[type="text"]');
+                const values = [];
+                document.querySelectorAll(`.${juego}-j${id}`).forEach(input => {
+                    values.push(input.value);
+                });
+                players.push({
+                    id,
+                    name: nameInput ? nameInput.value : '',
+                    placeholder: nameInput ? nameInput.placeholder : `Jug ${id}`,
+                    values
+                });
+            });
+
+            return {
+                nextId: state[juego].nextId,
+                rondas: juego === 'flip7' ? state.flip7.rondas : 9,
+                players
+            };
+        }
+
+        function extractCluedoData() {
+            const checked = [];
+            document.querySelectorAll('#modo-cluedo [data-cluedo-item]').forEach(div => {
+                if (div.querySelector('input').checked) {
+                    checked.push(div.dataset.cluedoItem);
+                }
+            });
+            return checked;
+        }
+
+        // Navegación
+        function showSection(id, skipSave = false) {
+            state.activeSection = id;
+            document.querySelectorAll('.game-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('border-acento', 'text-acento');
+                btn.classList.add('border-gray-600');
+            });
+            const activeBtn = document.getElementById(`nav-${id}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-gray-600');
+                activeBtn.classList.add('border-acento', 'text-acento');
+            }
+
+            if (!skipSave) saveState();
+        }
+
+        // Inicializar filas base de Faraway (8 cartas + Santuarios)
+        function initFarawayRows() {
+            const tbody = document.getElementById('body-faraway');
+            tbody.innerHTML = '';
+            for (let i = 1; i <= 8; i++) {
+                const tr = document.createElement('tr');
+                tr.className = 'border-b border-gray-800';
+                tr.innerHTML = `<td class="p-3 text-left pl-4 text-gray-500 font-bold sticky-col bg-gray-900">Carta #${i}</td>`;
+                tbody.appendChild(tr);
+            }
+            const trSant = document.createElement('tr');
+            trSant.className = 'bg-gray-800/40';
+            trSant.dataset.special = 'santuarios';
+            trSant.innerHTML = `<td class="p-4 text-left pl-4 text-white font-bold sticky-col bg-gray-800">SANTUARIOS</td>`;
+            tbody.appendChild(trSant);
+        }
+
+        // Inicializar filas base de Flip 7
+        function initFlip7Rows(numRondas = 7) {
+            state.flip7.rondas = numRondas;
+            const tbody = document.getElementById('body-flip7');
+            tbody.innerHTML = '';
+            for (let i = 1; i <= numRondas; i++) {
+                const tr = document.createElement('tr');
+                tr.className = 'border-b border-gray-800';
+                tr.innerHTML = `<td class="p-3 text-left pl-4 text-gray-500 font-bold sticky-col bg-gray-900">Ronda #${i}</td>`;
+                tbody.appendChild(tr);
+            }
+        }
+
+        // Añadir columna de jugador (nueva o restaurada desde localStorage)
+        function addJugador(juego, preset = null) {
+            const id = preset ? preset.id : state[juego].nextId++;
+            if (preset && id >= state[juego].nextId) {
+                state[juego].nextId = id + 1;
+            }
+
+            const displayNum = (preset && preset.placeholder)
+                ? preset.placeholder
+                : `Jug ${getNextAvailablePlayerNumber(juego)}`;
+
+            state[juego].count++;
+
+            // 1. Cabecera
+            const headerRow = document.getElementById(`header-${juego}`);
+            const th = document.createElement('th');
+            th.dataset.playerId = id;
+            th.className = `p-2 border-l border-gray-700 min-w-[95px] col-${juego}-${id}`;
+            th.innerHTML = `
+                <div class="flex items-center justify-center space-x-1">
+                    <input type="text" placeholder="${displayNum}" oninput="saveState()" class="bg-transparent text-center text-acento font-bold outline-none w-16 placeholder-gray-600">
+                    <button onclick="removeJugador('${juego}', ${id})" title="Quitar jugador" class="text-gray-600 hover:text-acento text-xs font-bold px-1">×</button>
+                </div>
+            `;
+            if (preset && preset.name) {
+                th.querySelector('input').value = preset.name;
+            }
+            headerRow.appendChild(th);
+
+            // 2. Celdas en cada fila del cuerpo
+            const rows = document.querySelectorAll(`#body-${juego} tr`);
+            rows.forEach((tr, rowIndex) => {
+                const td = document.createElement('td');
+                td.className = `p-2 border-l border-gray-800 col-${juego}-${id}`;
+                const extraClass = tr.dataset.special === 'santuarios' ? 'text-yellow-500 font-bold' : '';
+                const val = (preset && preset.values && preset.values[rowIndex] !== undefined) ? preset.values[rowIndex] : '0';
+                td.innerHTML = `<input type="number" oninput="calcular('${juego}', ${id})" class="${juego}-j${id} ${extraClass}" value="${val}">`;
+                tr.appendChild(td);
+            });
+
+            // 3. Celda de Total en el pie
+            const footerRow = document.getElementById(`footer-${juego}`);
+            const tdTotal = document.createElement('td');
+            tdTotal.id = `total-${juego}-j${id}`;
+            tdTotal.className = `p-5 text-center text-acento text-xl border-l border-gray-800 transition-colors col-${juego}-${id}`;
+            tdTotal.innerText = '0';
+            footerRow.appendChild(tdTotal);
+
+            calcular(juego, id, true);
+            if (!preset) saveState();
+        }
+
+        // Eliminar columna de jugador
+        function removeJugador(juego, id) {
+            if (state[juego].count <= 1) return;
+            document.querySelectorAll(`.col-${juego}-${id}`).forEach(el => el.remove());
+            state[juego].count--;
+            saveState();
+        }
+
+        // Añadir nueva ronda en Flip 7
+        function addRondaFlip7() {
+            state.flip7.rondas++;
+            const tbody = document.getElementById('body-flip7');
+            const tr = document.createElement('tr');
+            tr.className = 'border-b border-gray-800';
+            tr.innerHTML = `<td class="p-3 text-left pl-4 text-gray-500 font-bold sticky-col bg-gray-900">Ronda #${state.flip7.rondas}</td>`;
+
+            document.querySelectorAll('#header-flip7 th[data-player-id]').forEach(th => {
+                const id = th.dataset.playerId;
+                const td = document.createElement('td');
+                td.className = `p-2 border-l border-gray-800 col-flip7-${id}`;
+                td.innerHTML = `<input type="number" oninput="calcular('flip7', ${id})" class="flip7-j${id}" value="0">`;
+                tr.appendChild(td);
+            });
+
+            tbody.appendChild(tr);
+            saveState();
+        }
+
+        // Cálculo de columna
+        function calcular(juego, id, skipSave = false) {
+            let total = 0;
+            document.querySelectorAll(`.${juego}-j${id}`).forEach(input => {
+                total += parseInt(input.value, 10) || 0;
+            });
+
+            const totalCell = document.getElementById(`total-${juego}-j${id}`);
+            if (!totalCell) return;
+            totalCell.innerText = total;
+
+            if (juego === 'flip7') {
+                if (total >= 200) {
+                    totalCell.classList.remove('text-acento');
+                    totalCell.classList.add('text-green-400');
+                } else {
+                    totalCell.classList.remove('text-green-400');
+                    totalCell.classList.add('text-acento');
+                }
+            }
+
+            if (!skipSave) saveState();
+        }
+
+        // Reset independiente por juego (mantiene nombres y columnas)
+        function resetPuntos(juego) {
+            if (confirm(`¿Borrar todos los puntos de ${juego.toUpperCase()}?`)) {
+                document.querySelectorAll(`#body-${juego} input[type="number"]`).forEach(i => i.value = 0);
+                document.querySelectorAll(`#footer-${juego} td[id^="total-"]`).forEach(td => {
+                    td.innerText = '0';
+                    td.classList.remove('text-green-400');
+                    td.classList.add('text-acento');
+                });
+                saveState();
+            }
+        }
+
+        // Lógica Cluedo
+        function initCluedo(checkedItems = []) {
+            const checkedSet = new Set(checkedItems);
             for (let categoria in cluedoData) {
                 const container = document.getElementById(`cluedo-${categoria}`);
+                container.innerHTML = '';
                 cluedoData[categoria].forEach(item => {
+                    const isChecked = checkedSet.has(item);
                     const div = document.createElement('div');
-                    div.className = "flex justify-between items-center p-2 bg-gray-800/50 rounded cursor-pointer hover:bg-gray-700 transition";
-                    div.innerHTML = `<span>${item}</span><input type="checkbox" class="w-4 h-4 accent-red-600">`;
+                    div.dataset.cluedoItem = item;
+                    div.className = `flex justify-between items-center p-2 bg-gray-800/50 rounded cursor-pointer hover:bg-gray-700 transition ${isChecked ? 'opacity-30 line-through' : ''}`;
+                    div.innerHTML = `<span>${item}</span><input type="checkbox" ${isChecked ? 'checked' : ''} class="w-4 h-4 accent-red-600 pointer-events-none">`;
                     div.onclick = () => {
                         const cb = div.querySelector('input');
                         cb.checked = !cb.checked;
                         div.classList.toggle('opacity-30');
                         div.classList.toggle('line-through');
+                        saveState();
                     };
                     container.appendChild(div);
                 });
             }
         }
 
-        // Arrancar Cluedo al cargar
-        initCluedo();
+        function resetCluedo() {
+            if (confirm('¿Desmarcar todas las pistas de CLUEDO?')) {
+                initCluedo([]);
+                saveState();
+            }
+        }
+
+        // Cargar estado guardado o iniciar valores por defecto
+        function bootApp() {
+            let saved = null;
+            try {
+                saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            } catch (e) {
+                saved = null;
+            }
+
+            initFarawayRows();
+
+            if (saved && saved.faraway && saved.flip7) {
+                state.faraway.nextId = saved.faraway.nextId || 1;
+                if (saved.faraway.players && saved.faraway.players.length > 0) {
+                    saved.faraway.players.forEach(p => addJugador('faraway', p));
+                } else {
+                    for (let i = 0; i < 3; i++) addJugador('faraway');
+                }
+
+                initFlip7Rows(saved.flip7.rondas || 7);
+                state.flip7.nextId = saved.flip7.nextId || 1;
+                if (saved.flip7.players && saved.flip7.players.length > 0) {
+                    saved.flip7.players.forEach(p => addJugador('flip7', p));
+                } else {
+                    for (let i = 0; i < 3; i++) addJugador('flip7');
+                }
+
+                initCluedo(saved.cluedo || []);
+                showSection(saved.activeSection || 'modo-puntos', true);
+            } else {
+                initFlip7Rows(7);
+                for (let i = 0; i < 3; i++) addJugador('faraway');
+                for (let i = 0; i < 3; i++) addJugador('flip7');
+                initCluedo([]);
+                showSection('modo-puntos', true);
+                saveState();
+            }
+        }
+
+        bootApp();
     </script>
 </body>
+
 </html>
